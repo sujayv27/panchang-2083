@@ -13,11 +13,25 @@ const MONTHS_HI = [
   "जुलाई", "अगस्त", "सितम्बर", "अक्टूबर", "नवम्बर", "दिसम्बर"
 ];
 
+function safeGetStorage(key, fallback = "") {
+  try {
+    return localStorage.getItem(key) || fallback;
+  } catch (_) {
+    return fallback;
+  }
+}
+
+function safeSetStorage(key, value) {
+  try {
+    localStorage.setItem(key, String(value));
+  } catch (_) {}
+}
+
 const state = {
   data: null,
   flatDays: [],
   byDate: new Map(),
-  lang: localStorage.getItem("panchang_lang") || "both",
+  lang: safeGetStorage("panchang_lang", "both"),
   currentPakshaId: 1,
   focusPakshaId: null,
   focusDate: null,
@@ -34,6 +48,8 @@ const els = {
   brandSub: document.getElementById("brandSub"),
   jumpTodayBtn: document.getElementById("jumpTodayBtn"),
   jumpTodayLabel: document.getElementById("jumpTodayLabel"),
+  topWaBtn: document.getElementById("topWaBtn"),
+  topWaLabel: document.getElementById("topWaLabel"),
   installBtn: document.getElementById("installBtn"),
   installLabel: document.getElementById("installLabel"),
   lightboxBackdrop: document.getElementById("lightboxBackdrop"),
@@ -161,6 +177,7 @@ function updateChromeText() {
         : "विक्रम संवत 2083 • 26 Pages (PDF)";
 
   els.jumpTodayLabel.textContent = t(`पृष्ठ ${state.currentPakshaId}`, `Pg ${state.currentPakshaId} (Today)`);
+  els.topWaLabel.textContent = t("शेयर", "Share");
   els.installLabel.textContent = t("ऐप / APK", "App / APK");
 
   const isNativeAndroid = Boolean(window.AndroidBridge) || location.hostname === "appassets.androidplatform.net";
@@ -373,7 +390,7 @@ function closeLightbox() {
 
 function openWhatsAppShareSheet(defaultPageId = null) {
   const initialPage = defaultPageId || state.focusPakshaId || state.currentPakshaId || "";
-  const savedSender = localStorage.getItem("panchang_sender_name") || "";
+  const savedSender = safeGetStorage("panchang_sender_name", "");
 
   els.sheetEyebrow.textContent = t("WhatsApp पर मोबाइल लिंक भेजें", "Send Mobile Link on WhatsApp");
   els.sheetTitle.textContent = t("कस्टम पंचांग लिंक बनाएं", "Share Customized Panchang Link");
@@ -440,7 +457,7 @@ function openWhatsAppShareSheet(defaultPageId = null) {
 
   function refreshShareTargets() {
     const from = senderEl.value.trim();
-    localStorage.setItem("panchang_sender_name", from);
+    safeSetStorage("panchang_sender_name", from);
     const link = computeShareUrl();
     urlPreviewEl.textContent = link;
     const selectedPaksha = state.data.pakshas.find((p) => String(p.id) === pageEl.value);
@@ -670,10 +687,12 @@ function setupGlobalEvents() {
   document.querySelectorAll(".lang-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       state.lang = btn.dataset.lang;
-      localStorage.setItem("panchang_lang", state.lang);
+      safeSetStorage("panchang_lang", state.lang);
       if (state.data) renderSinglePageApp();
     });
   });
+
+  els.topWaBtn?.addEventListener("click", () => openWhatsAppShareSheet());
 
   els.jumpTodayBtn.addEventListener("click", () => {
     document.getElementById(`pdf-page-${state.currentPakshaId}`)?.scrollIntoView({

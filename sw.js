@@ -1,4 +1,4 @@
-const CACHE_NAME = "vishwasagar-panchang-2083-v9";
+const CACHE_NAME = "vishwasagar-panchang-2083-v10";
 const PAGE_IMAGES = Array.from({ length: 26 }, (_, i) =>
   `./assets/pages/page-${String(i + 1).padStart(2, "0")}.jpg`
 );
@@ -6,8 +6,8 @@ const PAGE_IMAGES = Array.from({ length: 26 }, (_, i) =>
 const APP_SHELL = [
   "./",
   "./index.html",
-  "./css/styles.css",
-  "./js/app.js",
+  "./css/styles.css?v=10",
+  "./js/app.js?v=10",
   "./data/panchang_2083.json",
   "./manifest.webmanifest",
   "./assets/icon.svg",
