@@ -1,0 +1,8 @@
+<resources>
+    <style name="Theme.Panchang2083" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="colorPrimary">@color/primary_saffron</item>
+        <item name="colorPrimaryDark">@color/primary_deep</item>
+        <item name="android:windowBackground">@color/bg_cream</item>
+        <item name="android:statusBarColor">@color/primary_saffron</item>
+    </style>
+</resources>

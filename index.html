@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#9E2A0B" />
+  <meta name="description" content="ॐ विश्वसागर हिन्दू पंचांग विक्रम संवत 2083 (2026–2027) — सभी 26 पृष्ठ PDF प्रारूप में।" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>विश्वसागर हिन्दू पंचांग 2083 | Vishwasagar Hindu Panchang</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
+  <link rel="apple-touch-icon" href="./assets/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sticky Top Header -->
+    <header class="top-bar">
+      <div class="top-bar__inner">
+        <div class="brand">
+          <div class="brand__emblem" aria-hidden="true">ॐ</div>
+          <div class="brand__text">
+            <div class="brand__title" id="brandTitle">विश्वसागर हिन्दू पंचांग ®</div>
+            <div class="brand__sub" id="brandSub">विक्रम संवत 2083 • 26 पृष्ठ (PDF)</div>
+          </div>
+        </div>
+
+        <div class="top-bar__actions">
+          <button type="button" class="btn-install hidden" id="installBtn" aria-label="Install App">
+            <span>📲</span>
+            <span id="installLabel">Install</span>
+          </button>
+
+          <button type="button" class="btn-today-pill" id="jumpTodayBtn" title="Jump to Current Page">
+            <span class="dot-live" aria-hidden="true"></span>
+            <span id="jumpTodayLabel">आज का पृष्ठ</span>
+          </button>
+
+          <div class="lang-switch" role="group" aria-label="Language Mode">
+            <button type="button" class="lang-btn is-active" data-lang="both">दोनों</button>
+            <button type="button" class="lang-btn" data-lang="hi">हिं</button>
+            <button type="button" class="lang-btn" data-lang="en">EN</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Single-Page Main Content: All 26 Exact PDF Pages -->
+    <main class="main-content" id="mainContent">
+      <div class="loading-state" id="loadingState">
+        <div class="spinner" aria-hidden="true"></div>
+        <p>पंचांग 2083 लोड हो रहा है… / Loading Panchang 2083…</p>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer" id="appFooter">
+      <div class="app-footer__brand">ॐ विश्वसागर हिन्दू पंचांग ® ॐ • विक्रम संवत 2083</div>
+      <div class="app-footer__note" id="footerNote">
+        विश्व का सर्व प्रथम सनातन धर्म समर्पित • VISHWASAGAR VASTU ARCHITECT &amp; CONSULTANT (79873 77536)
+      </div>
+    </footer>
+  </div>
+
+  <!-- Fullscreen PDF Page Lightbox (for Mobile Pinch/Zoom & Swipe) -->
+  <div class="lightbox-backdrop hidden" id="lightboxBackdrop" aria-hidden="true">
+    <div class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+      <div class="lightbox__bar">
+        <span class="lightbox__title" id="lightboxTitle"></span>
+        <div class="lightbox__controls">
+          <button type="button" class="lightbox-btn" id="lbPrevBtn" aria-label="Previous Page">‹</button>
+          <button type="button" class="lightbox-btn" id="lbNextBtn" aria-label="Next Page">›</button>
+          <button type="button" class="lightbox-btn" id="lbCloseBtn" aria-label="Close">✕</button>
+        </div>
+      </div>
+      <div class="lightbox__stage">
+        <img id="lightboxImg" src="" alt="" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Page Tithi & ICS Bottom Sheet -->
+  <div class="sheet-backdrop hidden" id="sheetBackdrop" aria-hidden="true">
+    <section class="bottom-sheet" id="daySheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+      <div class="bottom-sheet__handle" aria-hidden="true"></div>
+      <div class="bottom-sheet__header">
+        <div>
+          <div class="bottom-sheet__eyebrow" id="sheetEyebrow"></div>
+          <h2 class="bottom-sheet__title" id="sheetTitle"></h2>
+        </div>
+        <button type="button" class="sheet-close" id="sheetCloseBtn" aria-label="Close">✕</button>
+      </div>
+      <div class="bottom-sheet__body" id="sheetBody"></div>
+    </section>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
