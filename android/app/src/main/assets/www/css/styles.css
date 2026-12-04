@@ -66,18 +66,20 @@ input {
 .top-bar__inner {
   max-width: 1180px;
   margin: 0 auto;
-  padding: 10px 14px;
+  padding: 9px 12px;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 9px;
   min-width: 0;
+  flex: 1 1 200px;
 }
 
 .brand__emblem {
@@ -118,8 +120,20 @@ input {
 .top-bar__actions {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 6px;
   flex-shrink: 0;
+}
+
+@media (max-width: 520px) {
+  .top-bar__actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .brand__title {
+    font-size: 14px;
+  }
 }
 
 .btn-install,
@@ -206,6 +220,77 @@ input {
   to {
     transform: rotate(360deg);
   }
+}
+
+/* Mobile Welcome / Shared & Today Highlight Strip */
+.shared-banner {
+  background: linear-gradient(135deg, #7c1c07 0%, #b53411 65%, #c74712 100%);
+  color: #fffbf4;
+  border: 1px solid rgba(253, 230, 138, 0.45);
+  border-radius: 14px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  box-shadow: var(--shadow-sm);
+}
+
+.shared-banner__text {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.shared-banner__sub {
+  font-size: 11.5px;
+  color: #fde68a;
+  margin-top: 2px;
+}
+
+.mobile-today-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: linear-gradient(135deg, #fff7ed 0%, #fef3c7 100%);
+  border: 1px solid #f59e0b;
+  border-radius: 14px;
+  padding: 9px 12px;
+  margin-bottom: 12px;
+}
+
+.mobile-today-strip__info {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--primary-deep);
+}
+
+.mobile-today-strip__sub {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+
+.btn-wa {
+  border: 1px solid #15803d;
+  background: #16a34a;
+  color: #ffffff;
+  border-radius: 10px;
+  padding: 6px 11px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 34px;
+}
+
+.pdf-page-card--focused {
+  border-color: #16a34a;
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.25), var(--shadow-md);
 }
 
 /* Sticky Quick Search + Jump Strip */
@@ -469,6 +554,7 @@ input {
 .lightbox__stage {
   flex: 1;
   overflow: auto;
+  touch-action: pan-x pan-y pinch-zoom;
   display: grid;
   place-items: center;
   padding: 10px;

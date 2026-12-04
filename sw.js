@@ -1,4 +1,4 @@
-const CACHE_NAME = "vishwasagar-panchang-2083-v7";
+const CACHE_NAME = "vishwasagar-panchang-2083-v9";
 const PAGE_IMAGES = Array.from({ length: 26 }, (_, i) =>
   `./assets/pages/page-${String(i + 1).padStart(2, "0")}.jpg`
 );
@@ -13,6 +13,7 @@ const APP_SHELL = [
   "./assets/icon.svg",
   "./assets/icon-192.png",
   "./assets/icon-512.png",
+  "./assets/og-preview.jpg",
   "./assets/pages/cover.jpg",
   ...PAGE_IMAGES
 ];
@@ -41,6 +42,7 @@ self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
+  if (url.pathname.includes("/downloads/")) return;
 
   event.respondWith(
     fetch(event.request)

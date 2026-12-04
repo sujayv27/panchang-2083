@@ -1,4 +1,4 @@
-name: Deploy Web App to GitHub Pages
+name: Deploy Web App & APK to GitHub Pages
 
 on:
   push:
@@ -24,11 +24,35 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Stage static PWA files
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Sync Android web assets
+        run: python3 scripts/sync_android_assets.py
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      - name: Build Debug APK
+        working-directory: android
+        run: gradle assembleDebug --no-daemon
+
+      - name: Stage static PWA files & APK download
         run: |
-          mkdir -p _site
+          mkdir -p _site/downloads
           cp index.html manifest.webmanifest sw.js .nojekyll _site/
           cp -R css js data assets _site/
+          cp android/app/build/outputs/apk/debug/app-debug.apk _site/downloads/Vishwasagar-Panchang-2083.apk
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
